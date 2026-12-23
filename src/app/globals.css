@@ -191,7 +191,10 @@ h3 {
   overflow: hidden;
 }
 
-.hero img {
+.hero img,
+.hero video,
+.hero-poster,
+.hero-video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -199,9 +202,23 @@ h3 {
   object-fit: cover;
 }
 
+.hero-sound {
+  position: absolute;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  z-index: 2;
+  border: 1px solid rgba(250, 248, 245, 0.55);
+  background: rgba(15, 43, 60, 0.55);
+  color: var(--sand);
+  border-radius: 999px;
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+}
+
 .hero-shade {
   position: absolute;
   inset: 0;
+  pointer-events: none;
   background:
     linear-gradient(180deg, rgba(15, 43, 60, 0.18) 0%, rgba(15, 43, 60, 0.28) 38%, rgba(15, 43, 60, 0.78) 100%);
 }
@@ -498,24 +515,30 @@ h3 {
   color: rgba(250, 248, 245, 0.88);
 }
 
+.tour-section {
+  background: linear-gradient(180deg, #f7f1e8 0%, var(--sand) 100%);
+}
+
 .tour-showcase {
   display: grid;
-  grid-template-columns: minmax(240px, 380px) 1fr;
-  gap: 2.2rem;
+  grid-template-columns: minmax(260px, 420px) 1fr;
+  gap: 2.4rem;
   align-items: center;
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: 1.5rem;
-  padding: 1.4rem;
+  background: var(--navy);
+  color: var(--sand);
+  border-radius: 1.7rem;
+  padding: 1.6rem;
   box-shadow: var(--shadow);
 }
 
 .tour-player {
-  width: min(100%, 380px);
+  position: relative;
+  width: min(100%, 420px);
   margin: 0 auto;
   background: #08141b;
-  border-radius: 1.2rem;
+  border-radius: 1.3rem;
   overflow: hidden;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.28);
 }
 
 .tour-player video {
@@ -523,6 +546,40 @@ h3 {
   aspect-ratio: 9 / 16;
   object-fit: cover;
   background: #08141b;
+}
+
+.tour-play {
+  position: absolute;
+  left: 50%;
+  bottom: 4.4rem;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 600;
+  padding: 0.8rem 1.1rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tour-copy .eyebrow,
+.tour-copy h3,
+.tour-copy .prose {
+  color: var(--sand);
+}
+
+.tour-copy .prose {
+  color: rgba(250, 248, 245, 0.82);
+}
+
+.tour-copy .amenity-list li {
+  background: rgba(250, 248, 245, 0.08);
+  border-color: rgba(250, 248, 245, 0.16);
+  color: var(--sand);
 }
 
 .tour-copy h3 {
@@ -573,9 +630,80 @@ h3 {
 }
 
 .guide-card h3,
-.guide-card h4 {
+.guide-card h4,
+.experience-card h4 {
   font-size: 1.35rem;
   margin-bottom: 0.45rem;
+}
+
+.experience-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.experience-card-photo {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.experience-card-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.experience-card:hover .experience-card-photo img {
+  transform: scale(1.05);
+}
+
+.experience-card-copy {
+  padding: 1.1rem 1.15rem 1.25rem;
+}
+
+.shuttle-block {
+  margin-top: 0.4rem;
+}
+
+.shuttle-price {
+  color: var(--muted);
+  margin-bottom: 1.1rem;
+  max-width: 40rem;
+}
+
+.shuttle-block h3 {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  margin: 0.35rem 0 0.7rem;
+}
+
+.shuttle-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 0.9rem;
+}
+
+.shuttle-list {
+  list-style: none;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.shuttle-list li {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.shuttle-list a {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.shuttle-list span {
+  color: var(--muted);
+  font-size: 0.92rem;
 }
 
 .dining-card ul {
@@ -923,6 +1051,7 @@ h3 {
   .addon-grid,
   .wonder-grid,
   .dining-grid,
+  .shuttle-grid,
   .form-grid,
   .fact-grid,
   .lead-meta {
