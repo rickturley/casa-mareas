@@ -16,6 +16,23 @@ const TUCSON_SHUTTLES = [
 export function ShuttleGuide() {
   return (
     <div className="shuttle-block" id="shuttles">
+      <article className="private-flight-card">
+        <div className="private-flight-photo">
+          <img
+            src="/photos/aerial-ocean-front.jpg"
+            alt="Aerial view of the Sea of Cortez approaching Casa Mareas in Playa Encanto"
+          />
+        </div>
+        <div className="private-flight-copy">
+          <p className="eyebrow">Private arrival</p>
+          <h3>Fly Privately into Puerto Peñasco</h3>
+          <p>
+            Guests can fly privately directly into Puerto Peñasco at Mar de Cortés International Airport
+            (<strong>PPE</strong>), just minutes from Playa Encanto. The Casa Mareas Concierge can coordinate private
+            ground transfers straight from the airport to the villa.
+          </p>
+        </div>
+      </article>
       <p className="shuttle-price">
         Shuttle prices can vary, typically around <strong>$200 per person round trip</strong> (less when more people
         travel together).
