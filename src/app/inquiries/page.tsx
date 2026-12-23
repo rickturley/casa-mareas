@@ -27,6 +27,16 @@ type InquiryRow = {
   notes: string;
   referral_source: string;
   add_ons: string;
+  utm_source: string;
+  utm_medium: string;
+  utm_campaign: string;
+  tag: string;
+  first_name: string;
+  last_name: string;
+  tags: string;
+  source: string;
+  assigned_agent: string;
+  notes_background: string;
 };
 
 function formatDay(value: string | Date): string {
@@ -76,7 +86,7 @@ export default async function InquiriesPage() {
   }
 
   const inquiries = await sql<InquiryRow>(
-    `select id, created_at, full_name, email, phone, location, stay_type, check_in, check_out, guest_count, notes, referral_source, add_ons
+    `select id, created_at, full_name, email, phone, location, stay_type, check_in, check_out, guest_count, notes, referral_source, add_ons, utm_source, utm_medium, utm_campaign, tag, first_name, last_name, tags, source, assigned_agent, notes_background
      from inquiries
      order by created_at desc
      limit 200`,
@@ -97,6 +107,9 @@ export default async function InquiriesPage() {
             View the site
           </Link>
           <OwnerSignOut />
+          <a className="btn btn-navy" href="/api/inquiries/export">
+            Download CSV
+          </a>
         </div>
         <div className="owner-list">
           {inquiries.map((inquiry) => (
@@ -120,8 +133,20 @@ export default async function InquiriesPage() {
                 {formatAddOns(inquiry.add_ons) ? (
                   <span>Add-ons: {formatAddOns(inquiry.add_ons)}</span>
                 ) : null}
+                {inquiry.utm_source || inquiry.utm_medium || inquiry.utm_campaign ? (
+                  <span>
+                    UTM: {[inquiry.utm_source, inquiry.utm_medium, inquiry.utm_campaign].filter(Boolean).join(" / ")}
+                  </span>
+                ) : null}
+                {inquiry.tags || inquiry.tag ? <span>Tags: {inquiry.tags || inquiry.tag}</span> : null}
+                {inquiry.source ? <span>Source: {inquiry.source}</span> : null}
+                {inquiry.assigned_agent ? <span>Assigned Agent: {inquiry.assigned_agent}</span> : null}
               </div>
-              {inquiry.notes ? <p style={{ marginTop: "0.7rem" }}>{inquiry.notes}</p> : null}
+              {inquiry.notes_background ? (
+                <p style={{ marginTop: "0.7rem", whiteSpace: "pre-wrap" }}>{inquiry.notes_background}</p>
+              ) : inquiry.notes ? (
+                <p style={{ marginTop: "0.7rem" }}>{inquiry.notes}</p>
+              ) : null}
             </article>
           ))}
         </div>

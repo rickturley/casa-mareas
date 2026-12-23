@@ -1,12 +1,29 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { CONCIERGE_ADDONS, REFERRAL_SOURCES, STAY_TYPES } from "@/lib/inquiry";
+
+function readUtm() {
+  if (typeof window === "undefined") {
+    return { utmSource: "", utmMedium: "", utmCampaign: "" };
+  }
+  const params = new URLSearchParams(window.location.search);
+  return {
+    utmSource: params.get("utm_source") ?? "",
+    utmMedium: params.get("utm_medium") ?? "",
+    utmCampaign: params.get("utm_campaign") ?? "",
+  };
+}
 
 export function InquiryForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
   const [error, setError] = useState("");
   const [guestName, setGuestName] = useState("");
+  const [utm, setUtm] = useState({ utmSource: "", utmMedium: "", utmCampaign: "" });
+
+  useEffect(() => {
+    setUtm(readUtm());
+  }, []);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -26,6 +43,9 @@ export function InquiryForm() {
       notes: String(data.get("notes") ?? ""),
       referralSource: String(data.get("referralSource") ?? ""),
       addOns: data.getAll("addOns").map(String),
+      utmSource: utm.utmSource,
+      utmMedium: utm.utmMedium,
+      utmCampaign: utm.utmCampaign,
       company: String(data.get("company") ?? ""),
     };
 
