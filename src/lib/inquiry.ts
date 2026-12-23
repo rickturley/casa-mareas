@@ -14,8 +14,18 @@ export const REFERRAL_SOURCES = [
   "Other",
 ] as const;
 
+export const CONCIERGE_ADDONS = [
+  "Sunset Cruise",
+  "Deep Sea Fishing",
+  "In-Villa Massage",
+  "Bird Island / Whale Watching",
+  "Private Chef",
+  "Local Dining & Excursion Planning",
+] as const;
+
 export type StayType = (typeof STAY_TYPES)[number];
 export type ReferralSource = (typeof REFERRAL_SOURCES)[number];
+export type ConciergeAddOn = (typeof CONCIERGE_ADDONS)[number];
 
 export type InquiryInput = {
   fullName: string;
@@ -28,6 +38,7 @@ export type InquiryInput = {
   guestCount: number;
   notes: string;
   referralSource: ReferralSource;
+  addOns: ConciergeAddOn[];
 };
 
 export type InquiryRecord = InquiryInput & {
@@ -54,6 +65,34 @@ function isRealDate(value: string): boolean {
   );
 }
 
+function parseAddOns(value: unknown): ConciergeAddOn[] {
+  const raw = Array.isArray(value) ? value : typeof value === "string" && value ? [value] : [];
+  const selected = new Set<ConciergeAddOn>();
+  for (const item of raw) {
+    const label = clean(item, 80);
+    if (CONCIERGE_ADDONS.includes(label as ConciergeAddOn)) {
+      selected.add(label as ConciergeAddOn);
+    }
+  }
+  return CONCIERGE_ADDONS.filter((addon) => selected.has(addon));
+}
+
+export function formatAddOns(addOns: readonly string[] | string | null | undefined): string {
+  if (Array.isArray(addOns)) {
+    return addOns.filter(Boolean).join(", ");
+  }
+  if (typeof addOns !== "string" || addOns.trim() === "") return "";
+  try {
+    const parsed = JSON.parse(addOns) as unknown;
+    if (Array.isArray(parsed)) {
+      return parsed.filter((item): item is string => typeof item === "string" && item.trim() !== "").join(", ");
+    }
+  } catch {
+    return addOns;
+  }
+  return addOns;
+}
+
 export function parseInquiry(body: unknown): { ok: true; value: InquiryInput } | { ok: false; error: string } {
   if (!body || typeof body !== "object") {
     return { ok: false, error: "Please complete the inquiry form." };
@@ -73,6 +112,7 @@ export function parseInquiry(body: unknown): { ok: true; value: InquiryInput } |
   const notes = typeof data.notes === "string" ? data.notes.trim().slice(0, 2000) : "";
   const referralSource = clean(data.referralSource, 40);
   const guestCount = Number(data.guestCount);
+  const addOns = parseAddOns(data.addOns);
 
   if (fullName.length < 2) return { ok: false, error: "Please enter your full name." };
   if (!EMAIL_RE.test(email)) return { ok: false, error: "Please enter a valid email address." };
@@ -107,6 +147,7 @@ export function parseInquiry(body: unknown): { ok: true; value: InquiryInput } |
       guestCount,
       notes,
       referralSource: referralSource as ReferralSource,
+      addOns,
     },
   };
 }

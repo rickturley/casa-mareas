@@ -53,8 +53,8 @@ export async function POST(request: Request) {
   const id = crypto.randomUUID();
   await sql(
     `insert into inquiries (
-      id, full_name, email, phone, location, stay_type, check_in, check_out, guest_count, notes, referral_source
-    ) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)`,
+      id, full_name, email, phone, location, stay_type, check_in, check_out, guest_count, notes, referral_source, add_ons
+    ) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
     [
       id,
       inquiry.fullName,
@@ -67,6 +67,7 @@ export async function POST(request: Request) {
       inquiry.guestCount,
       inquiry.notes,
       inquiry.referralSource,
+      JSON.stringify(inquiry.addOns),
     ],
   );
 
@@ -77,7 +78,7 @@ export async function POST(request: Request) {
 
 export async function GET() {
   if (!(await isOwnerRequest())) {
-    return NextResponse.json({ ok: false, error: "Owner access required." }, { status: 401 });
+    return NextResponse.json({ ok: false, error: "Concierge access required." }, { status: 401 });
   }
 
   const rows = await sql<{
@@ -93,8 +94,9 @@ export async function GET() {
     guest_count: number;
     notes: string;
     referral_source: string;
+    add_ons: string;
   }>(
-    `select id, created_at, full_name, email, phone, location, stay_type, check_in, check_out, guest_count, notes, referral_source
+    `select id, created_at, full_name, email, phone, location, stay_type, check_in, check_out, guest_count, notes, referral_source, add_ons
      from inquiries
      order by created_at desc
      limit 200`,

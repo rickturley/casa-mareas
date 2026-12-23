@@ -33,7 +33,8 @@ body {
   min-height: 100vh;
 }
 
-img {
+img,
+video {
   max-width: 100%;
   display: block;
 }
@@ -448,61 +449,203 @@ h3 {
 .span-6 { grid-column: span 6; min-height: 280px; }
 .span-8 { grid-column: span 8; min-height: 280px; }
 
-.video-block {
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 0;
-  background: var(--navy);
-  color: var(--sand);
-  border-radius: 1.5rem;
-  overflow: hidden;
-}
-
-.video-frame {
+.ocean-banner {
   position: relative;
-  min-height: 360px;
+  min-height: min(72vh, 640px);
+  overflow: hidden;
+  background: var(--navy);
 }
 
-.video-frame img {
+.ocean-banner video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  min-height: 360px;
-  opacity: 0.82;
 }
 
-.play-mark {
+.ocean-banner-shade {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  background: linear-gradient(180deg, rgba(15, 43, 60, 0.18), rgba(15, 43, 60, 0.72));
 }
 
-.play-mark span {
-  width: 4.4rem;
-  height: 4.4rem;
-  border-radius: 50%;
-  border: 1px solid rgba(250, 248, 245, 0.7);
-  display: grid;
-  place-items: center;
-  background: rgba(15, 43, 60, 0.35);
-}
-
-.video-copy {
-  padding: 2.4rem 2rem;
+.ocean-banner-copy {
+  position: relative;
+  z-index: 1;
+  min-height: min(72vh, 640px);
   display: flex;
   flex-direction: column;
-  justify-content: center;
-}
-
-.video-copy h2,
-.video-copy p {
+  justify-content: flex-end;
+  padding: 4.5rem 0 3.2rem;
   color: var(--sand);
 }
 
-.video-copy p {
-  color: rgba(250, 248, 245, 0.78);
-  margin-top: 0.8rem;
+.ocean-banner-copy .eyebrow {
+  color: #f4e2c4;
+}
+
+.ocean-banner-copy h2 {
+  color: var(--sand);
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  max-width: 18ch;
+  margin: 0.4rem 0 0.7rem;
+  text-shadow: 0 2px 18px rgba(15, 43, 60, 0.55);
+}
+
+.ocean-banner-copy p {
+  max-width: 34rem;
+  color: rgba(250, 248, 245, 0.88);
+}
+
+.tour-showcase {
+  display: grid;
+  grid-template-columns: minmax(240px, 380px) 1fr;
+  gap: 2.2rem;
+  align-items: center;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  padding: 1.4rem;
+  box-shadow: var(--shadow);
+}
+
+.tour-player {
+  width: min(100%, 380px);
+  margin: 0 auto;
+  background: #08141b;
+  border-radius: 1.2rem;
+  overflow: hidden;
+}
+
+.tour-player video {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  background: #08141b;
+}
+
+.tour-copy h3 {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  margin: 0.4rem 0 0.8rem;
+}
+
+.tour-copy .amenity-list {
+  margin: 1.2rem 0 1.4rem;
+}
+
+.guide-heading {
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  margin: 0.4rem 0 1.1rem;
+}
+
+.guide-intro {
+  margin: -0.4rem 0 1.2rem;
+  max-width: 40rem;
+}
+
+.guide-subhead {
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin: 1.8rem 0 0.9rem;
+}
+
+.addon-grid,
+.wonder-grid,
+.dining-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.addon-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.wonder-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.dining-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.guide-card h3,
+.guide-card h4 {
+  font-size: 1.35rem;
+  margin-bottom: 0.45rem;
+}
+
+.dining-card ul {
+  list-style: none;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.dining-card li {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.dining-card strong {
+  color: var(--navy);
+}
+
+.dining-card span {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.concierge-invite {
+  margin-top: 1.6rem;
+  color: var(--muted);
+}
+
+.concierge-invite a {
+  color: var(--navy);
+  font-weight: 600;
+}
+
+.addon-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.addon-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.addon-pill {
+  position: relative;
+  cursor: pointer;
+}
+
+.addon-pill input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+}
+
+.addon-pill span {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--navy);
+  border-radius: 999px;
+  padding: 0.45rem 0.8rem;
+  font-size: 0.88rem;
+}
+
+.addon-pill input:checked + span,
+.addon-pill input:focus-visible + span {
+  background: var(--navy);
+  color: var(--sand);
+  border-color: var(--navy);
 }
 
 .drive-grid,
@@ -773,10 +916,13 @@ h3 {
   .value-strip ul,
   .estate-grid,
   .experience-panel,
-  .video-block,
+  .tour-showcase,
   .inquiry-layout,
   .drive-grid,
   .guide-grid,
+  .addon-grid,
+  .wonder-grid,
+  .dining-grid,
   .form-grid,
   .fact-grid,
   .lead-meta {

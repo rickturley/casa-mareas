@@ -27,9 +27,9 @@ export function OwnerGate({ localPreview }: { localPreview: boolean }) {
 
   return (
     <form className="owner-card" onSubmit={onSubmit}>
-      <p className="eyebrow">Owner desk</p>
+      <p className="eyebrow">Concierge desk</p>
       <h1>Casa Mareas inquiries</h1>
-      <p className="prose">Enter the owner access key to review direct booking leads.</p>
+      <p className="prose">Enter the concierge access key to review direct booking leads.</p>
       {localPreview ? (
         <p className="prose" style={{ marginTop: "0.6rem" }}>
           Local preview key: <code>local-preview</code>

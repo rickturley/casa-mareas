@@ -11,4 +11,4 @@ env -u DATABASE_URL npm run dev
 
 Inquiries are stored in Postgres when `DATABASE_URL` is set. Locally, the app uses PGlite in `.pglite/`.
 
-The owner inquiry desk is at `/inquiries`. On a local preview, the access key is `local-preview` unless `CASA_MAREAS_INQUIRY_KEY` is set.
+The concierge inquiry desk is at `/inquiries`. On a local preview, the access key is `local-preview` unless `CASA_MAREAS_INQUIRY_KEY` is set.

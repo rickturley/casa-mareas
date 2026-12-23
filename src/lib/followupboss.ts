@@ -16,6 +16,7 @@ function formatMessage(inquiry: InquiryInput): string {
     `Guest count: ${inquiry.guestCount}`,
     `Location: ${inquiry.location}`,
     `Found via: ${inquiry.referralSource}`,
+    `Concierge add-ons: ${inquiry.addOns.length ? inquiry.addOns.join(", ") : "None selected"}`,
     `Message: ${inquiry.notes || "No additional notes."}`,
   ];
   return lines.join("\n");

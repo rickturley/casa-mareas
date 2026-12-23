@@ -1,9 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { REFERRAL_SOURCES, STAY_TYPES } from "@/lib/inquiry";
-
-const OWNER_EMAIL = "rick@theturleyteam.com";
+import { CONCIERGE_ADDONS, REFERRAL_SOURCES, STAY_TYPES } from "@/lib/inquiry";
 
 export function InquiryForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
@@ -27,6 +25,7 @@ export function InquiryForm() {
       guestCount: Number(data.get("guestCount") ?? 0),
       notes: String(data.get("notes") ?? ""),
       referralSource: String(data.get("referralSource") ?? ""),
+      addOns: data.getAll("addOns").map(String),
       company: String(data.get("company") ?? ""),
     };
 
@@ -39,7 +38,7 @@ export function InquiryForm() {
       const result = (await response.json()) as { ok?: boolean; error?: string };
       if (!response.ok || !result.ok) {
         setStatus("idle");
-        setError(result.error || "We could not save your inquiry. Please email Rick directly.");
+        setError(result.error || "We could not save your inquiry. Please try again in a moment.");
         return;
       }
       setGuestName(payload.fullName);
@@ -47,7 +46,7 @@ export function InquiryForm() {
       form.reset();
     } catch {
       setStatus("idle");
-      setError("We could not save your inquiry. Please email Rick directly.");
+      setError("We could not save your inquiry. Please try again in a moment.");
     }
   }
 
@@ -57,9 +56,8 @@ export function InquiryForm() {
         <p className="eyebrow">Inquiry received</p>
         <h3>Thank you{guestName ? `, ${guestName.split(" ")[0]}` : ""}.</h3>
         <p>
-          Your dates and notes are with the owner. Rick Turley will follow up directly. If you would like to write now,
-          email{" "}
-          <a href={`mailto:${OWNER_EMAIL}`}>{OWNER_EMAIL}</a>.
+          Our Casa Mareas Concierge team will follow up personally with availability, tailored rates, and optional
+          experience add-ons.
         </p>
         <button className="btn btn-navy" type="button" onClick={() => setStatus("idle")} style={{ marginTop: "1rem" }}>
           Send another inquiry
@@ -119,8 +117,25 @@ export function InquiryForm() {
           <input id="checkOut" name="checkOut" type="date" required />
         </div>
         <div className="field full">
+          <p className="addon-label" id="addons-label">
+            Concierge Add-Ons I&apos;m Interested In
+          </p>
+          <div className="addon-pills" role="group" aria-labelledby="addons-label">
+            {CONCIERGE_ADDONS.map((addon) => (
+              <label className="addon-pill" key={addon}>
+                <input type="checkbox" name="addOns" value={addon} />
+                <span>{addon}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+        <div className="field full">
           <label htmlFor="notes">Notes and goals for the stay</label>
-          <textarea id="notes" name="notes" placeholder="Retreat rhythm, arrival plans, or anything the owner should know." />
+          <textarea
+            id="notes"
+            name="notes"
+            placeholder="Retreat rhythm, arrival plans, or anything the concierge team should know."
+          />
         </div>
         <div className="field full">
           <label htmlFor="referralSource">How did you find Casa Mareas?</label>

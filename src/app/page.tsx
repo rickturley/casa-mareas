@@ -1,10 +1,9 @@
 import Link from "next/link";
+import { ConciergeGuide } from "@/components/ConciergeGuide";
 import { ExperienceTabs } from "@/components/ExperienceTabs";
 import { InquiryForm } from "@/components/InquiryForm";
 import { PhotoGallery } from "@/components/PhotoGallery";
 import { SiteHeader } from "@/components/SiteHeader";
-
-const OWNER_EMAIL = "rick@theturleyteam.com";
 
 export default function HomePage() {
   return (
@@ -24,8 +23,8 @@ export default function HomePage() {
             <p className="eyebrow">Playa Encanto · Puerto Peñasco, Sonora</p>
             <h1>Casa Mareas</h1>
             <p className="lead">
-              A private beachfront estate on a wide, quiet stretch of the Sea of Cortez. Book direct with the owner.
-              Zero platform fees.
+              A private beachfront estate on a wide, quiet stretch of the Sea of Cortez. Reserve with the Casa Mareas
+              Concierge. Zero platform fees.
             </p>
             <div className="hero-actions">
               <a className="btn btn-gold" href="#inquire">
@@ -45,6 +44,25 @@ export default function HomePage() {
             <li>Direct Beachfront</li>
             <li>Zero Platform Fees</li>
           </ul>
+        </section>
+
+        <section className="ocean-banner" aria-label="Ocean view from the upper deck">
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            poster="/photos/playa-encanto-coast.jpg"
+          >
+            <source src="/videos/ocean-view.mp4" type="video/mp4" />
+          </video>
+          <div className="ocean-banner-shade" />
+          <div className="wrap ocean-banner-copy">
+            <p className="eyebrow">From the upper deck</p>
+            <h2>Turquoise water, held in a quiet loop of light.</h2>
+            <p>The Sea of Cortez sits just beyond the estate, close enough to hear from the rooftop and the patio.</p>
+          </div>
         </section>
 
         <section className="section" id="estate">
@@ -103,8 +121,8 @@ export default function HomePage() {
               <p className="eyebrow">How guests use the house</p>
               <h2>Retreats, offsites, family weeks, and winter stays.</h2>
               <p>
-                The estate is reserved as a whole. Choose the stay that matches your group, then send dates directly to
-                the owner.
+                The estate is reserved as a whole. Choose the stay that matches your group, then send dates to the
+                Direct Reservations Team.
               </p>
             </div>
             <ExperienceTabs />
@@ -122,29 +140,51 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="section" style={{ paddingTop: 0 }}>
+        <section className="section" id="tour" style={{ paddingTop: 0 }}>
           <div className="wrap">
-            <div className="video-block">
-              <div className="video-frame">
-                <img
-                  src="/photos/terrace-pergola-ocean.jpg"
-                  alt="Oceanfront terrace at Casa Mareas, ready for the upcoming walkthrough film"
-                />
-                <div className="play-mark" aria-hidden="true">
-                  <span>▶</span>
-                </div>
+            <div className="section-head">
+              <p className="eyebrow">Video showcase</p>
+              <h2>Tour Casa Mareas</h2>
+              <p>
+                Walk the beachfront patio, the covered swim spa, the circular table, the path to the sand, and the
+                stairs to the rooftop deck.
+              </p>
+            </div>
+            <div className="tour-showcase">
+              <div className="tour-player">
+                <video
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster="/photos/patio-stairs-ocean.jpg"
+                  aria-label="Vertical walkthrough of the Casa Mareas beachfront patio"
+                >
+                  <source src="/videos/patio-tour.mp4" type="video/mp4" />
+                </video>
               </div>
-              <div className="video-copy">
-                <p className="eyebrow">Coming soon</p>
-                <h2>Property Walkthrough Video — Coming Soon</h2>
-                <p>
-                  A filmed walkthrough of the estate is in preparation. This space is reserved for those clips, so
-                  guests can move from the beach gate through the patio, rooms, and casita before they inquire.
+              <div className="tour-copy">
+                <p className="eyebrow">Patio walkthrough</p>
+                <h3>From the lawn to the rooftop deck</h3>
+                <p className="prose">
+                  This 25-second film follows the outdoor rooms guests actually use: the covered swim spa, the round
+                  gathering table, direct beach access, and the stairs that rise to the rooftop margarita deck.
                 </p>
+                <ul className="amenity-list">
+                  <li>Beachfront patio</li>
+                  <li>Covered swim spa</li>
+                  <li>Circular table</li>
+                  <li>Direct beach access</li>
+                  <li>Rooftop deck stairs</li>
+                </ul>
+                <a className="btn btn-navy" href="#inquire">
+                  Ask the concierge to hold your dates
+                </a>
               </div>
             </div>
           </div>
         </section>
+
+        <ConciergeGuide />
 
         <section className="section" id="getting-here" style={{ paddingTop: 0 }}>
           <div className="wrap">
@@ -206,16 +246,14 @@ export default function HomePage() {
           <div className="wrap inquiry-layout">
             <div>
               <p className="eyebrow">Book direct</p>
-              <h2>Tell Rick the dates, and the house can be held for your group.</h2>
+              <h2>Share your dates with the Casa Mareas Concierge.</h2>
               <p>
-                This inquiry goes to the owner, not a booking platform. Share the stay you have in mind, from a
-                weekend on the sand to a retreat, offsite, or winter month.
+                This inquiry goes to our Direct Reservations Team, not a booking platform. Share the stay you have in
+                mind, from a weekend on the sand to a retreat, offsite, or winter month.
               </p>
               <p style={{ marginTop: "1rem" }}>
-                Prefer to write first?{" "}
-                <a href={`mailto:${OWNER_EMAIL}`} style={{ color: "var(--gold)" }}>
-                  {OWNER_EMAIL}
-                </a>
+                Our Casa Mareas Concierge team will follow up personally with availability, tailored rates, and optional
+                experience add-ons.
               </p>
             </div>
             <InquiryForm />
@@ -229,12 +267,10 @@ export default function HomePage() {
             <p>Playa Encanto, Puerto Peñasco, Sonora, Mexico</p>
           </div>
           <div>
-            <p>Direct owner contact</p>
+            <p>Casa Mareas Concierge</p>
+            <p>Direct Reservations Team</p>
             <p>
-              Rick Turley · <a href={`mailto:${OWNER_EMAIL}`}>{OWNER_EMAIL}</a>
-            </p>
-            <p>
-              <Link href="/inquiries">Owner inquiry desk</Link>
+              <Link href="/inquiries">Concierge inquiry desk</Link>
             </p>
           </div>
         </div>

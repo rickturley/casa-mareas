@@ -14,14 +14,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Request refused." }, { status: 403 });
   }
   if (!ownerAccessConfigured()) {
-    return NextResponse.json({ ok: false, error: "Owner access is not configured yet." }, { status: 503 });
+    return NextResponse.json({ ok: false, error: "Concierge access is not configured yet." }, { status: 503 });
   }
 
   let body: unknown;
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ ok: false, error: "Enter the owner access key." }, { status: 400 });
+    return NextResponse.json({ ok: false, error: "Enter the concierge access key." }, { status: 400 });
   }
   const key = typeof body === "object" && body && "key" in body ? String((body as { key: unknown }).key ?? "") : "";
   if (!keyMatches(key.trim())) {

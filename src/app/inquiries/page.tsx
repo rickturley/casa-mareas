@@ -3,10 +3,11 @@ import Link from "next/link";
 import { OwnerGate } from "@/components/OwnerGate";
 import { OwnerSignOut } from "@/components/OwnerSignOut";
 import { sql } from "@/lib/db";
+import { formatAddOns } from "@/lib/inquiry";
 import { isOwnerRequest, localPreviewEnabled, ownerAccessConfigured } from "@/lib/owner-auth";
 
 export const metadata: Metadata = {
-  title: "Owner inquiry desk | Casa Mareas",
+  title: "Concierge inquiry desk | Casa Mareas",
   robots: { index: false, follow: false },
 };
 
@@ -25,6 +26,7 @@ type InquiryRow = {
   guest_count: number;
   notes: string;
   referral_source: string;
+  add_ons: string;
 };
 
 function formatDay(value: string | Date): string {
@@ -48,9 +50,9 @@ export default async function InquiriesPage() {
       <main className="owner-page">
         <div className="wrap">
           <div className="owner-card">
-            <p className="eyebrow">Owner desk</p>
+            <p className="eyebrow">Concierge desk</p>
             <h1>Inquiry desk is locked</h1>
-            <p className="prose">Owner access has not been configured for this site yet.</p>
+            <p className="prose">Concierge access has not been configured for this site yet.</p>
             <p style={{ marginTop: "1rem" }}>
               <Link href="/">Return to Casa Mareas</Link>
             </p>
@@ -74,7 +76,7 @@ export default async function InquiriesPage() {
   }
 
   const inquiries = await sql<InquiryRow>(
-    `select id, created_at, full_name, email, phone, location, stay_type, check_in, check_out, guest_count, notes, referral_source
+    `select id, created_at, full_name, email, phone, location, stay_type, check_in, check_out, guest_count, notes, referral_source, add_ons
      from inquiries
      order by created_at desc
      limit 200`,
@@ -83,7 +85,7 @@ export default async function InquiriesPage() {
   return (
     <main className="owner-page">
       <div className="wrap">
-        <p className="eyebrow">Owner desk</p>
+        <p className="eyebrow">Concierge desk</p>
         <h1>Direct booking inquiries</h1>
         <p className="prose">
           {inquiries.length === 0
@@ -115,6 +117,9 @@ export default async function InquiriesPage() {
                 </span>
                 <span>{inquiry.guest_count} guests</span>
                 <span>Found via {inquiry.referral_source}</span>
+                {formatAddOns(inquiry.add_ons) ? (
+                  <span>Add-ons: {formatAddOns(inquiry.add_ons)}</span>
+                ) : null}
               </div>
               {inquiry.notes ? <p style={{ marginTop: "0.7rem" }}>{inquiry.notes}</p> : null}
             </article>
